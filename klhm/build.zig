@@ -25,8 +25,8 @@ pub fn build(b: *std.Build) void {
             .optimize = optimize,
         }),
     });
-    exe.linkLibC();
-    exe.linkSystemLibrary("zstd");
+    exe.root_module.link_libc = true;
+    exe.root_module.linkSystemLibrary("zstd", .{});
 
     const build_options = b.addOptions();
     const compression_option = b.option(bool, "no-compression", "Do not compute compressed query size.") orelse false;
@@ -72,8 +72,8 @@ pub fn build(b: *std.Build) void {
             .optimize = optimize,
         }),
     });
-    unit_tests.linkLibC();
-    unit_tests.linkSystemLibrary("zstd");
+    unit_tests.root_module.link_libc = true;
+    unit_tests.root_module.linkSystemLibrary("zstd", .{});
 
     const run_unit_tests = b.addRunArtifact(unit_tests);
 

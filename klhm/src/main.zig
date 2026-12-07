@@ -1,5 +1,4 @@
 const std = @import("std");
-const fs = std.fs;
 const print = std.debug.print;
 
 const data = @import("data.zig");
@@ -186,13 +185,16 @@ fn print_subproblem(
     try out.print("{s}\n", .{command});
 }
 
-pub fn main() !u8 {
+pub fn main(init: std.process.Init) !u8 {
     var area = std.heap.ArenaAllocator.init(std.heap.page_allocator);
     defer area.deinit();
     const allocator = area.allocator();
 
+    const io = std.Io.Threaded.global_single_threaded.io();
+
     var stdout_buffer: [4096]u8 = undefined;
-    var stdout_writer = std.fs.File.stdout().writer(&stdout_buffer);
+    const stdout_stream = std.Io.File.stdout();
+    var stdout_writer = std.Io.File.writer(stdout_stream, io, &stdout_buffer);
     const stdout = &stdout_writer.interface;
 
     _ = try stdout.write("[\n");
@@ -202,22 +204,22 @@ pub fn main() !u8 {
         return Errors.UnsupportedPlatform;
     }
 
-    if (std.os.argv.len < 2) {
+    const args = try init.minimal.args.toSlice(allocator);
+    if (args.len < 2) {
         print("Klammerhammer -- Extract SMT-LIB metadata\n\n", .{});
         print("Usage:\n", .{});
         print("\tklhm FILENAME\n", .{});
         return 1;
     }
 
-    const filename = std.mem.span(std.os.argv[1]);
-    const file = try fs.cwd().openFile(filename, .{});
-    defer file.close();
+    const file = try std.Io.Dir.cwd().openFile(io, args[1], .{});
+    defer file.close(io);
 
-    const stat = try file.stat();
+    const stat = try file.stat(io);
     const ptr = try std.posix.mmap(
         null,
         stat.size,
-        std.posix.PROT.READ | std.posix.PROT.WRITE,
+        .{ .READ = true, .WRITE = true },
         .{ .TYPE = .PRIVATE },
         file.handle,
         0,

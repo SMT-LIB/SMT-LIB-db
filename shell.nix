@@ -172,6 +172,7 @@ pkgs.stdenv.mkDerivation {
       python312Packages.typer
       uv
       matplot2tikz
+      zig
   ];
 
 }

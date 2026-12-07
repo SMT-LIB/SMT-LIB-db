@@ -18,7 +18,7 @@ pub const BenchmarkData = struct {
     queryCount: usize = 0,
     isIncremental: bool = false,
 
-    pub fn print(self: BenchmarkData, writer: *std.io.Writer) !void {
+    pub fn print(self: BenchmarkData, writer: *std.Io.Writer) !void {
         var stringifier = std.json.Stringify{
             .writer = writer,
             .options = .{ .whitespace = .minified },
@@ -125,7 +125,7 @@ pub const QueryData = struct {
     status: ?[]const u8 = null,
     symbolFrequency: [symbols.kvs.len]usize = [_]usize{0} ** symbols.kvs.len,
 
-    pub fn print(self: QueryData, writer: *std.io.Writer) !void {
+    pub fn print(self: QueryData, writer: *std.Io.Writer) !void {
         var stringifier = std.json.Stringify{
             .writer = writer,
             .options = .{ .whitespace = .minified },
