@@ -147,7 +147,7 @@ pub const TokenIterator = struct {
 test "tokenize" {
     const string =
         \\(foo "test")(bar)
-        \\ (|bazbaz| "la""la")()
+        \\ (|bazbaz| "la""la")() 2.6
     ;
 
     var tkn = TokenIterator{ .data = string };
@@ -194,4 +194,7 @@ test "tokenize" {
     T = tkn.next();
     try testing.expectEqual(TokenType.Closing, T.?.type);
     try testing.expectEqualStrings(")", T.?.span);
+    T = tkn.next();
+    try testing.expectEqual(TokenType.Symbol, T.?.type);
+    try testing.expectEqualStrings("2.6", T.?.span);
 }

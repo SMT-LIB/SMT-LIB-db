@@ -7,6 +7,8 @@ Generator: bxml;pog;pog2smt (Atelier B)
 Application: Event-B
 Target solver: CVC4, Z3
 Time limit: 2.0
+Status source: one or another
+yeah this is a testfile I added some extra text here to test some things duh.
 |)
 (set-info :license "https://creativecommons.org/licenses/by-nc/4.0/")
 (set-info :category "academic")

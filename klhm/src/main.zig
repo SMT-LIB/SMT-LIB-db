@@ -84,6 +84,7 @@ const CmdMap = std.StaticStringMap(Commands).initComptime(.{
 });
 
 const Attribute = enum {
+    smt_lib_version,
     license,
     category,
     status,
@@ -91,6 +92,7 @@ const Attribute = enum {
 };
 
 const AttrMap = std.StaticStringMap(Attribute).initComptime(.{
+    .{ ":smt-lib-version", .smt_lib_version },
     .{ ":license", .license },
     .{ ":category", .category },
     .{ ":status", .status },
@@ -265,6 +267,13 @@ pub fn main(init: std.process.Init) !u8 {
                         if (tokenIt.next()) |attrToken| {
                             if (AttrMap.get(attrToken.span)) |attr| {
                                 switch (attr) {
+                                    .smt_lib_version => {
+                                        try if (tokenIt.next()) |x| {
+                                            if (x.type != tokens.TokenType.Symbol)
+                                                return Errors.UnexpectedToken;
+                                            benchmarkData.smt_lib_version = x.span;
+                                        } else Errors.OutOfTokens;
+                                    },
                                     .license => {
                                         const str = try get_string(&tokenIt);
                                         if (str.len > 150) {
