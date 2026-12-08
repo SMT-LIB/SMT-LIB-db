@@ -46,9 +46,9 @@ def index():
 def get_benchmark(cursor, benchmark_id):
     for row in cursor.execute(
         """
-        SELECT b.id, b.name, logic, s.folderName, s.date, isIncremental, size,
+        SELECT b.id, b.name, logic, version, s.folderName, s.date, isIncremental, size,
                b.compressedSize, l.name, l.link, l.spdxIdentifier, generatedOn,
-               generatedBy, generator, application, description, category,
+               generatedBy, generator, statusSource, application, description, category,
                passesDolmen, passesDolmenStrict,
                queryCount, family, s.firstOccurrence,
                s.name AS familyName,
